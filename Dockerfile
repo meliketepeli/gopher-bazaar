@@ -6,7 +6,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gopher-bazaar ./cmd/server
 
-FROM alpine:3.22
+FROM alpine:3.25
 # BusyBox in the base image provides ping (used by the vulnerable admin diagnostics page).
 RUN adduser -D -H bazaar
 WORKDIR /app
