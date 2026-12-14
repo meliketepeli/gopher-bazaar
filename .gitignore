@@ -1,0 +1,8 @@
+bin/
+.env
+data/invoices/*
+!data/invoices/.gitkeep
+*.exe
+.idea/
+.vscode/
+.DS_Store

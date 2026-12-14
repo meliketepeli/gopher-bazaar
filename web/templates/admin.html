@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>Admin panel</h1>
+<div class="flash">{{.Data.Flag}}</div>
+<h2>Supplier connectivity check</h2>
+<form method="post" action="/admin/diagnostics" class="inline">
+  <input name="host" placeholder="supplier.example.com"><button>Ping</button>
+</form>
+{{with .Data.Output}}<pre>{{.}}</pre>{{end}}
+<h2>Users</h2>
+<table>
+  <tr><th>Username</th><th>E-mail</th><th>Role</th><th>Balance</th></tr>
+  {{range .Data.Users}}<tr><td>{{.Username}}</td><td>{{.Email}}</td><td>{{.Role}}</td><td>{{money .Balance}}</td></tr>{{end}}
+</table>
+{{end}}

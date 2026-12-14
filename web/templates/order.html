@@ -1,0 +1,14 @@
+{{define "content"}}
+{{with .Data}}
+<h1>Order #{{.Number}}</h1>
+<p>Customer: <strong>{{.Username}}</strong> · Ship to: {{.Address}}</p>
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+  {{range .Items}}<tr><td>{{.Name}}</td><td>{{.Quantity}}</td><td>{{money .Price}}</td></tr>{{end}}
+</table>
+{{if .Coupon}}<p>Coupon: {{.Coupon}}</p>{{end}}
+<p class="price">Total: {{money .Total}}</p>
+{{if .Note}}<div class="flash">Note: {{.Note}}</div>{{end}}
+<p><a href="/invoices/download?file={{.Invoice}}">Download invoice</a></p>
+{{end}}
+{{end}}

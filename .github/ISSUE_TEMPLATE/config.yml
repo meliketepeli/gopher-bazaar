@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue affecting people who run Gopher Bazaar
+    url: https://github.com/meliketepeli/gopher-bazaar/security/advisories/new
+    about: Report privately. Intentional challenge vulnerabilities are NOT security issues.

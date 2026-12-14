@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Challenges</h1>
+<p>Each row is an intentional vulnerability. Hints and write-ups live in the repository's <code>docs/</code> and <code>solutions/</code> folders.
+Machine-readable list: <a href="/challenges?format=json">/challenges?format=json</a>.</p>
+<table>
+  <tr><th>ID</th><th>Title</th><th>OWASP</th><th>CWE</th><th>Difficulty</th><th>Flag</th></tr>
+  {{range .Data}}<tr><td>{{.ID}}</td><td>{{.Title}}</td><td>{{.OWASP}}</td><td>{{.CWE}}</td><td><span class="badge {{.Difficulty}}">{{.Difficulty}}</span></td><td>{{if .HasFlag}}🚩{{end}}</td></tr>{{end}}
+</table>
+{{end}}

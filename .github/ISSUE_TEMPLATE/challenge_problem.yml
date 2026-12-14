@@ -1,0 +1,15 @@
+name: Challenge problem
+description: A challenge can't be solved, has an unintended shortcut, or its hints/solution are wrong.
+labels: [challenge]
+body:
+  - type: input
+    id: id
+    attributes: { label: "Challenge ID", placeholder: GB-07 }
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: "What is wrong?"}
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: "Steps / requests (spoilers OK here)"}

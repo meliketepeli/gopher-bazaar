@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>My orders</h1>
+<table>
+  <tr><th>Order</th><th>Date</th><th>Total</th><th>Invoice</th></tr>
+  {{range .Data}}
+  <tr><td><a href="/orders/{{.Number}}">#{{.Number}}</a></td><td>{{.CreatedAt.Format "2006-01-02 15:04"}}</td><td>{{money .Total}}</td>
+      <td><a href="/invoices/download?file={{.Invoice}}">{{.Invoice}}</a></td></tr>
+  {{else}}<tr><td colspan="4">No orders yet.</td></tr>{{end}}
+</table>
+{{end}}

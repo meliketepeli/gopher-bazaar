@@ -1,0 +1,34 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Gopher Bazaar</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="warning">Training target: this app is vulnerable on purpose. Run it only on localhost or an isolated lab network.</div>
+  <header>
+    <a class="brand" href="/">🐹 Gopher Bazaar</a>
+    <form class="search" action="/search" method="get"><input name="q" placeholder="Search products…"></form>
+    <nav>
+      <a href="/challenges">Challenges</a>
+      {{if .User}}
+        <a href="/orders">Orders</a>
+        <a href="/profile">{{.User.Username}}</a>
+        {{if eq .User.Role "admin"}}<a href="/admin">Admin</a>{{end}}
+        <a href="/logout?next=/">Log out</a>
+      {{else}}
+        <a href="/login">Log in</a>
+        <a href="/register">Register</a>
+      {{end}}
+    </nav>
+  </header>
+  <main>
+    {{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+    {{if .Error}}<div class="error">{{.Error}}</div>{{end}}
+    {{template "content" .}}
+  </main>
+  <footer>Gopher Bazaar · open source security training app · <a href="https://github.com/meliketepeli/gopher-bazaar">GitHub</a></footer>
+</body>
+</html>{{end}}

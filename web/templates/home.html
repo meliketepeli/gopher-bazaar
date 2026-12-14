@@ -1,0 +1,12 @@
+{{define "content"}}
+{{with .Data.Heading}}<h1>{{.}}</h1>{{else}}<h1>Fresh merch for Gophers</h1>{{end}}
+<div class="grid">
+  {{range .Data.Products}}
+  <a class="card" href="/products/{{.Slug}}">
+    <img src="{{.ImageURL}}" alt="">
+    <h3>{{.Name}}</h3>
+    <p class="price">{{money .Price}}</p>
+  </a>
+  {{else}}<p>No products found.</p>{{end}}
+</div>
+{{end}}

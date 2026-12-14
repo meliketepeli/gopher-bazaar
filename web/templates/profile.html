@@ -1,0 +1,12 @@
+{{define "content"}}
+{{with .Data}}
+<h1>{{.Username}}</h1>
+<p>Store credit: <strong>{{money .Balance}}</strong> · Role: {{.Role}}</p>
+<form method="post" action="/profile" class="stack narrow">
+  <label>E-mail <input name="email" value="{{.Email}}"></label>
+  <label>Shipping address <input name="address" value="{{.Address}}"></label>
+  <label>New password (optional) <input type="password" name="password"></label>
+  <button>Save</button>
+</form>
+{{end}}
+{{end}}

@@ -1,0 +1,31 @@
+{{define "content"}}
+{{with .Data.Product}}
+<div class="product">
+  <img src="{{.ImageURL}}" alt="">
+  <div>
+    <h1>{{.Name}}</h1>
+    <p>{{.Description}}</p>
+    <p class="price">{{money .Price}} · {{.Stock}} in stock</p>
+    {{if $.User}}
+    <form method="post" action="/checkout" class="buy">
+      <input type="hidden" name="slug" value="{{.Slug}}">
+      <label>Quantity <input type="number" name="quantity" value="1" min="1"></label>
+      <label>Coupon <input name="coupon" placeholder="WELCOME10"></label>
+      <button>Buy now</button>
+    </form>
+    {{else}}<p><a href="/login">Log in</a> to buy.</p>{{end}}
+  </div>
+</div>
+{{end}}
+<h2>Reviews</h2>
+{{range .Data.Reviews}}
+<div class="review"><strong>{{.Username}}</strong> <span class="stars">{{stars .Rating}}</span><div>{{raw .Body}}</div></div>
+{{else}}<p>No reviews yet.</p>{{end}}
+{{if .User}}
+<form method="post" action="/products/{{.Data.Product.Slug}}/reviews" class="stack">
+  <label>Rating <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+  <label>Your review (basic HTML formatting allowed) <textarea name="body" rows="3"></textarea></label>
+  <button>Post review</button>
+</form>
+{{end}}
+{{end}}

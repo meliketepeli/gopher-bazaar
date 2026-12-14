@@ -1,0 +1,30 @@
+name: New challenge idea
+description: Propose a new intentional vulnerability.
+labels: [enhancement, challenge]
+body:
+  - type: input
+    id: title
+    attributes: { label: "Short title", placeholder: Server-side template injection in e-mail preview }
+    validations: { required: true }
+  - type: input
+    id: owasp
+    attributes: { label: "OWASP Top 10 category / CWE"}
+  - type: dropdown
+    id: difficulty
+    attributes: { label: "Difficulty", options: [easy, medium, hard] }
+  - type: textarea
+    id: feature
+    attributes: { label: "Where would it live in the shop and why is it realistic?"}
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes: { label: "Intended exploit and fix"}
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: The idea is original and not copied from another project.
+          required: true
+        - label: It does not put the person running the app at risk.
+          required: true
