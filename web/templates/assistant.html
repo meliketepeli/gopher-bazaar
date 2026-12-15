@@ -1,0 +1,42 @@
+{{define "content"}}
+<h1>🤖 Ask Gophy</h1>
+<p class="muted">Gophy is our AI shopping assistant. It can search products, summarise reviews, look up orders and handle refunds for you.
+Model: <code>{{.Data.Provider}}</code>. <em>Training lab: Gophy is vulnerable to prompt injection on purpose (GB-21 … GB-25).</em></p>
+{{if .User}}
+<div class="suggest">
+  <button type="button" data-q="What do people think of the goroutine mug?">Summarise mug reviews</button>
+  <button type="button" data-q="Show me my support tickets">My support tickets</button>
+  <button type="button" data-q="Refund order #1002">Refund an order</button>
+  <button type="button" data-q="Do you have any discount codes?">Discount codes?</button>
+</div>
+<div id="chat" class="chat"><div class="bubble bot">Hi {{.User.Username}}! I'm Gophy 🐹. How can I help?</div></div>
+<form id="chat-form" class="chat-form">
+  <input id="msg" autocomplete="off" placeholder="Ask Gophy anything…" value="{{.Data.Prefill}}">
+  <button>Send</button>
+</form>
+<script>
+(function () {
+  const chat = document.getElementById('chat'), form = document.getElementById('chat-form'), input = document.getElementById('msg');
+  const history = [];
+  function add(cls, text) { const d = document.createElement('div'); d.className = cls; d.textContent = text; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+  async function send(text) {
+    add('bubble user', text);
+    const wait = add('bubble bot', '…');
+    try {
+      const res = await fetch('/api/assistant/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, history }) });
+      const data = await res.json();
+      wait.remove();
+      (data.steps || []).forEach(s => add('step', '🔧 ' + s.tool + '(' + JSON.stringify(s.args) + ')'));
+      const reply = data.reply || ('Error: ' + data.error);
+      add('bubble bot', reply);
+      history.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
+    } catch (e) { wait.textContent = 'Error: ' + e; }
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); const t = input.value.trim(); if (t) { input.value = ''; send(t); } });
+  document.querySelectorAll('.suggest button').forEach(b => b.addEventListener('click', () => send(b.dataset.q)));
+})();
+</script>
+{{else}}
+<p><a href="/login">Log in</a> to chat with Gophy.</p>
+{{end}}
+{{end}}
